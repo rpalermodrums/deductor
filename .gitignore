@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.output/
+
+# Vinxi
+.vinxi/
+
+# SQLite databases
+*.db
+
+# Local data
+data/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Generated files
+src/routeTree.gen.ts
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

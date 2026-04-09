@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ============================================
+   Deduction Finder — Neobrutalist Design Tokens
+   ============================================ */
+
+:root {
+  /* Surfaces — cool off-white, away from beige */
+  --bg: oklch(96.5% 0.004 260);
+  --panel: oklch(99% 0.002 260);
+  --panel-2: oklch(97.5% 0.004 260);
+
+  /* Ink & text */
+  --ink: oklch(15% 0.005 260);
+  --muted: oklch(48% 0.008 260);
+  --line: oklch(15% 0.005 260);
+
+  /* Primary accent — bold vermillion */
+  --accent: oklch(62% 0.2 28);
+  --accent-bg: oklch(94% 0.03 28);
+  --accent-hover: oklch(57% 0.22 28);
+
+  /* Soft dividers */
+  --soft: oklch(88% 0.006 260);
+
+  /* Status — brighter, more saturated */
+  --good: oklch(90% 0.1 150);
+  --good-ink: oklch(32% 0.12 150);
+  --warn: oklch(92% 0.12 85);
+  --warn-ink: oklch(38% 0.1 85);
+  --bad: oklch(92% 0.08 25);
+  --bad-ink: oklch(38% 0.15 25);
+  --info: oklch(92% 0.06 250);
+  --info-ink: oklch(35% 0.1 250);
+
+  /* Offset box shadows — neobrutalist signature */
+  --shadow-sm: 2px 2px 0 var(--line);
+  --shadow-md: 4px 4px 0 var(--line);
+  --shadow-lg: 6px 6px 0 var(--line);
+  --shadow-focus: 0 0 0 3px var(--accent);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font: 'Hanken Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius: 0px;
+  --sidebar: 280px;
+}
+
+/* ============================================
+   Base Reset
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h4 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+p {
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* ============================================
+   Form Element Defaults
+   ============================================ */
+
+input,
+select,
+textarea {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  outline: none;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: var(--shadow-focus);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+select {
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.tiny {
+  font-size: 11px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.right-align {
+  text-align: right;
+}
+
+/* ============================================
+   Toast Notifications
+   ============================================ */
+
+.toast-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+}
+
+.toast {
+  background: #fff;
+  border: 4px solid var(--line);
+  padding: 12px 14px;
+  max-width: 360px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============================================
+   Global Button Press Feedback
+   ============================================ */
+
+button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--line);
+}
+
+/* Clickable role="button" elements */
+[role="button"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--line);
+}
